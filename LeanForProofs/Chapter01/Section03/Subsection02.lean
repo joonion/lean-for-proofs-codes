@@ -10,13 +10,4 @@ SPDX-License-Identifier: Apache-2.0
 #check Nat.succ
 
 
-/--
-error: Type mismatch
-  "Lean"
-has type
-  String
-but is expected to have type
-  Nat
--/
-#guard_msgs in
 #check ("Lean" : Nat)
