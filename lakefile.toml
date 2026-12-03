@@ -1,0 +1,10 @@
+name = "proofExamples"
+defaultTargets = ["LeanForProofs", "Appendix"]
+
+[[lean_lib]]
+name = "LeanForProofs"
+globs = ["LeanForProofs.+"]
+
+[[lean_lib]]
+name = "Appendix"
+globs = ["Appendix.AppendixD.+"]

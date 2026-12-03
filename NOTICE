@@ -1,0 +1,18 @@
+Lean으로 배우는 증명가능한 프로그래밍 · 실습 코드
+Copyright (c) 2026 주니온
+
+아래 파일에서 출처 주석이 붙은 선언은 Lean 4 v4.36.0의 표준 선언을
+교육용으로 다시 적은 것이다. 원본 선언에는 Apache License 2.0이 적용된다.
+
+  LeanForProofs/Chapter03/Section03/Subsection03.lean  (Bool, Nat)
+  LeanForProofs/Chapter03/Section04/Subsection03.lean  (List)
+  LeanForProofs/Chapter05/Section01/Subsection03.lean  (Eq)
+  LeanForProofs/Chapter06/Section04/Subsection01.lean  (True, False)
+  LeanForProofs/Chapter06/Section06/Subsection01.lean  (Exists)
+  LeanForProofs/Chapter07/Section01/Subsection02.lean  (Nat)
+  LeanForProofs/Chapter07/Section04/Subsection02.lean  (List)
+
+Init/Prelude.lean: Copyright (c) 2020 Microsoft Corporation. All rights reserved.
+https://github.com/leanprover/lean4/blob/v4.36.0/src/Init/Prelude.lean
+Init/Core.lean: Copyright (c) 2014 Microsoft Corporation. All rights reserved.
+https://github.com/leanprover/lean4/blob/v4.36.0/src/Init/Core.lean
