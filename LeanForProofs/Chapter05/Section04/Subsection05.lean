@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
@@ -7,8 +7,8 @@ SPDX-License-Identifier: Apache-2.0
 import LeanForProofs.Chapter05.Section02.Subsection04
 
 
-#check Nat.add_zero
-#check Nat.zero_add
+#check Nat.add_zero  -- Nat.add_zero (n : Nat) : n + 0 = n
+#check Nat.zero_add  -- Nat.zero_add (n : Nat) : 0 + n = n
 #check Nat.add_comm
 #check Nat.add_assoc
 #check Nat.mul_comm

@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
@@ -12,35 +12,35 @@ import LeanForProofs.Chapter01.Section03.Subsection03
 
 
 -- 연습문제 1.2.2 · 산술식의 값 계산하기
-#eval 8 + 5
-#eval 18 / 3
+#eval 8 + 5   -- 13
+#eval 18 / 3  -- 6
 
 
 -- 연습문제 1.2.3 · 여러 식의 타입 확인하기
-#check 9
-#check "Lean"
-#check false
-#check 2 < 4
+#check 9       -- 9 : Nat
+#check "Lean"  -- "Lean" : String
+#check false   -- Bool.false : Bool
+#check 2 < 4   -- 2 < 4 : Prop
 
 
 -- 연습문제 1.2.4 · 식의 값과 타입 비교하기
-#eval 6 * 7
-#check 6 * 7
+#eval 6 * 7   -- 42
+#check 6 * 7  -- 6 * 7 : Nat
 
 
 -- 연습문제 1.2.5 · 자연수 곱셈의 선언 확인하기
-#check Nat.mul
+#check Nat.mul  -- Nat.mul : Nat → Nat → Nat
 #print Nat.mul
 
 
 -- 연습문제 1.2.6 · 삼각수 계산 결과 검사하기
-#eval 100 * (100 + 1) / 2
-#check 100 * (100 + 1) / 2
+#eval 100 * (100 + 1) / 2   -- 5050
+#check 100 * (100 + 1) / 2  -- 100 * (100 + 1) / 2 : Nat
 #guard 100 * (100 + 1) / 2 == 5050
 
 
 -- 연습문제 1.3.1 · 중간 약수가 없다는 조건 적기
-#check isPrime'
+#check isPrime'  -- isPrime' (n : Nat) : Prop
 
 
 -- 연습문제 1.3.2 · 모든 소수가 2 이상이라는 명제 적기

@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
@@ -7,8 +7,8 @@ SPDX-License-Identifier: Apache-2.0
 import LeanForProofs.Chapter08.Section05.Subsection01
 
 
-#check linearSearch 3 [1, 2, 3]
-#check 3 ∈ ([1, 2, 3] : List Nat)
+#check linearSearch 3 [1, 2, 3]    -- Bool
+#check 3 ∈ ([1, 2, 3] : List Nat)  -- 3 ∈ [1, 2, 3] : Prop
 
 #check List.not_mem_nil
 #check List.mem_cons

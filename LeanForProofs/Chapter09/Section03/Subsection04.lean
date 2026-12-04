@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
@@ -33,7 +33,7 @@ theorem linearSearchCost_worst (n : Nat) :
     linearSearchCost 1 (List.replicate n 0) = n :=
   linearSearchCost_replicate_of_ne 1 0 (by decide) n
 
-#eval linearSearchCost 1 (List.replicate 5 0)
+#eval linearSearchCost 1 (List.replicate 5 0)  -- 5
 
 
 theorem linearSearchCost_attains_worst (target n : Nat) :

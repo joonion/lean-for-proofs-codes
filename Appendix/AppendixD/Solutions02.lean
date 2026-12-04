@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
@@ -9,9 +9,9 @@ def sampleCount : Nat := 3
 def lessonTitle : String := "Lean"
 def isReady : Bool := true
 
-#check sampleCount
-#check lessonTitle
-#check isReady
+#check sampleCount  -- sampleCount : Nat
+#check lessonTitle  -- lessonTitle : String
+#check isReady      -- isReady : Bool
 
 
 -- 연습문제 2.4.3 · 원의 넓이와 둘레 정의하기
@@ -21,16 +21,16 @@ def radius : Float := 5.0
 def circleArea : Float := pi * radius * radius
 def circumference : Float := 2 * pi * radius
 
-#check circleArea
-#check circumference
-#eval circleArea
-#eval circumference
+#check circleArea     -- circleArea : Float
+#check circumference  -- circumference : Float
+#eval circleArea      -- 78.539750
+#eval circumference   -- 31.415900
 
 
 -- 연습문제 2.4.4 · 선언 순서 오류 고치기
 def posterWidth : Nat := 5
 def posterArea : Nat := posterWidth * 12
-#eval posterArea
+#eval posterArea  -- 60
 
 
 -- 연습문제 2.5.1 · 절댓값 구하기
@@ -39,7 +39,7 @@ def x : Int := -15
 def absoluteValue : Int :=
   if x < 0 then -x else x
 
-#eval absoluteValue
+#eval absoluteValue  -- 15
 
 
 -- 연습문제 2.5.2 · 세 자연수 중 최댓값 구하기
@@ -51,7 +51,7 @@ def maximum : Nat :=
   let largerOfFirstTwo := if a ≥ b then a else b
   if largerOfFirstTwo ≥ c then largerOfFirstTwo else c
 
-#eval maximum
+#eval maximum  -- 27
 
 
 -- 연습문제 2.5.3 · 점수에 따른 등급 분류
@@ -64,7 +64,7 @@ def grade : Char :=
   else if score ≥ 60 then 'D'
   else 'F'
 
-#eval grade
+#eval grade  -- 'B'
 
 
 -- 연습문제 2.5.4 · 불리언 값 뒤집기
@@ -75,7 +75,7 @@ def negatedFlag : Bool :=
   | true => false
   | false => true
 
-#eval negatedFlag
+#eval negatedFlag  -- false
 
 
 -- 연습문제 2.5.5 · 월에 따른 계절 구분
@@ -89,7 +89,7 @@ def season : String :=
   | 12 | 1 | 2 => "winter"
   | _ => "unknown"
 
-#eval season
+#eval season  -- "spring"
 
 
 -- 연습문제 2.5.6 · 자연수의 전임자 구하기
@@ -100,7 +100,7 @@ def predValue : Nat :=
   | 0 => 0
   | k + 1 => k
 
-#eval predValue
+#eval predValue  -- 9
 
 
 -- 연습문제 2.5.7 · 자연수의 홀짝 판별
@@ -114,8 +114,8 @@ def parityByMatch : String :=
   | 0 => "even"
   | _ => "odd"
 
-#eval parityByIf
-#eval parityByMatch
+#eval parityByIf     -- "odd"
+#eval parityByMatch  -- "odd"
 
 
 -- 연습문제 2.5.8 · 패턴 매칭 완성하기
@@ -126,23 +126,23 @@ def readyText : String :=
   | true => "ready"
   | false => "waiting"
 
-#eval readyText
+#eval readyText  -- "ready"
 
 
 -- 연습문제 2.6.1 · 정육면체의 부피 구하기
 def cube (n : Nat) : Nat :=
   n * n * n
 
-#eval cube 3
-#eval cube 0
+#eval cube 3  -- 27
+#eval cube 0  -- 0
 
 
 -- 연습문제 2.6.2 · 직육면체의 부피 구하기
 def cuboidVolume (w h d : Nat) : Nat :=
   w * h * d
 
-#eval cuboidVolume 2 3 4
-#eval cuboidVolume 2 0 4
+#eval cuboidVolume 2 3 4  -- 24
+#eval cuboidVolume 2 0 4  -- 0
 
 
 -- 연습문제 2.6.3 · 두 자연수의 제곱의 합 구하기
@@ -151,19 +151,19 @@ def square (n : Nat) : Nat := n * n
 def sumOfSquares (a b : Nat) : Nat :=
   square a + square b
 
-#eval sumOfSquares 3 4
-#eval sumOfSquares 0 5
-#eval sumOfSquares 2 2
+#eval sumOfSquares 3 4  -- 25
+#eval sumOfSquares 0 5  -- 25
+#eval sumOfSquares 2 2  -- 8
 
 
 -- 연습문제 2.6.4 · 짝수 판별 함수 작성하기
 def isEven (n : Nat) : Bool :=
   n % 2 == 0
 
-#check (isEven : Nat → Bool)
-#eval isEven 0
-#eval isEven 6
-#eval isEven 7
+#check (isEven : Nat → Bool)  -- isEven : Nat → Bool
+#eval isEven 0                -- true
+#eval isEven 6                -- true
+#eval isEven 7                -- false
 
 
 -- 연습문제 2.6.5 · 세 정수 중 최댓값 구하기
@@ -171,9 +171,9 @@ def maxOfThree (a b c : Int) : Int :=
   let larger := if a ≥ b then a else b
   if larger ≥ c then larger else c
 
-#eval maxOfThree (-8) (-3) (-5)
-#eval maxOfThree 2 7 7
-#eval maxOfThree 0 (-4) 9
+#eval maxOfThree (-8) (-3) (-5)  -- -3
+#eval maxOfThree 2 7 7           -- 7
+#eval maxOfThree 0 (-4) 9        -- 9
 
 
 -- 연습문제 2.6.6 · 자연수의 전임자 구하기
@@ -181,9 +181,9 @@ def predOrZero : Nat → Nat
   | 0 => 0
   | k + 1 => k
 
-#eval predOrZero 0
-#eval predOrZero 1
-#eval predOrZero 10
+#eval predOrZero 0   -- 0
+#eval predOrZero 1   -- 0
+#eval predOrZero 10  -- 9
 
 
 -- 연습문제 2.6.7 · 거듭제곱 구하기
@@ -191,10 +191,10 @@ def power (a : Nat) : Nat → Nat
   | 0 => 1
   | n + 1 => a * power a n
 
-#eval power 2 0
-#eval power 2 5
-#eval power 3 4
-#eval power 0 3
+#eval power 2 0  -- 1
+#eval power 2 5  -- 32
+#eval power 3 4  -- 81
+#eval power 0 3  -- 0
 
 
 -- 연습문제 2.6.8 · 자연수의 제곱의 합 구하기
@@ -202,11 +202,11 @@ def sumSquares : Nat → Nat
   | 0 => 0
   | n + 1 => sumSquares n + (n + 1) ^ 2
 
-#eval sumSquares 0
-#eval sumSquares 1
-#eval sumSquares 3
-#eval sumSquares 5
-#eval sumSquares 10
+#eval sumSquares 0   -- 0
+#eval sumSquares 1   -- 1
+#eval sumSquares 3   -- 14
+#eval sumSquares 5   -- 55
+#eval sumSquares 10  -- 385
 
 
 -- 연습문제 2.6.9 · 재귀적으로 곱셈 구현하기
@@ -214,9 +214,9 @@ def myMul (a : Nat) : Nat → Nat
   | 0 => 0
   | n + 1 => a + myMul a n
 
-#eval myMul 3 0
-#eval myMul 3 4
-#eval myMul 0 5
+#eval myMul 3 0  -- 0
+#eval myMul 3 4  -- 12
+#eval myMul 0 5  -- 0
 
 
 -- 연습문제 2.6.10 · 재귀 함수의 오류 수정하기
@@ -224,8 +224,8 @@ def countOnes : Nat → Nat
   | 0 => 0
   | n + 1 => 1 + countOnes n
 
-#eval countOnes 0
-#eval countOnes 4
+#eval countOnes 0  -- 0
+#eval countOnes 4  -- 4
 
 
 -- 연습문제 2.6.11 · 삼각수의 두 가지 구현
@@ -236,8 +236,8 @@ def triangularRec : Nat → Nat
   | 0 => 0
   | n + 1 => triangularRec n + (n + 1)
 
-#eval triangularFormula 10
-#eval triangularRec 10
+#eval triangularFormula 10  -- 55
+#eval triangularRec 10      -- 55
 #guard triangularFormula 10 = triangularRec 10
 
 
@@ -246,8 +246,8 @@ def addThreeThenDouble (n : Nat) : Nat := Id.run do
   let increased := n + 3
   return increased * 2
 
-#eval addThreeThenDouble 0
-#eval addThreeThenDouble 4
+#eval addThreeThenDouble 0  -- 6
+#eval addThreeThenDouble 4  -- 14
 
 
 -- 연습문제 2.7.2 · 두 값의 교환
@@ -259,8 +259,8 @@ def swapDigits (a b : Nat) : Nat := Id.run do
   y := oldX
   return 10 * x + y
 
-#eval swapDigits 3 7
-#eval swapDigits 1 0
+#eval swapDigits 3 7  -- 73
+#eval swapDigits 1 0  -- 1
 
 
 -- 연습문제 2.7.3 · 정수의 절댓값 구하기
@@ -270,9 +270,9 @@ def absValueDo (n : Int) : Int := Id.run do
     result := -result
   return result
 
-#eval absValueDo (-7)
-#eval absValueDo 0
-#eval absValueDo 7
+#eval absValueDo (-7)  -- 7
+#eval absValueDo 0     -- 0
+#eval absValueDo 7     -- 7
 
 
 -- 연습문제 2.7.4 · while을 이용한 팩토리얼
@@ -284,9 +284,9 @@ def factorialWhile (n : Nat) : Nat := Id.run do
     i := i + 1
   return total
 
-#eval factorialWhile 0
-#eval factorialWhile 3
-#eval factorialWhile 5
+#eval factorialWhile 0  -- 1
+#eval factorialWhile 3  -- 6
+#eval factorialWhile 5  -- 120
 
 
 -- 연습문제 2.7.5 · for를 이용한 팩토리얼
@@ -296,11 +296,11 @@ def factorialLoop (n : Nat) : Nat := Id.run do
     total := total * i
   return total
 
-#eval factorialLoop 0
-#eval factorialLoop 1
-#eval factorialLoop 3
-#eval factorialLoop 5
-#eval factorialLoop 10
+#eval factorialLoop 0   -- 1
+#eval factorialLoop 1   -- 1
+#eval factorialLoop 3   -- 6
+#eval factorialLoop 5   -- 120
+#eval factorialLoop 10  -- 3628800
 
 
 -- 연습문제 2.7.6 · 거듭제곱 구하기
@@ -310,10 +310,10 @@ def powerLoop (a n : Nat) : Nat := Id.run do
     total := total * a
   return total
 
-#eval powerLoop 2 0
-#eval powerLoop 2 5
-#eval powerLoop 3 4
-#eval powerLoop 0 3
+#eval powerLoop 2 0  -- 1
+#eval powerLoop 2 5  -- 32
+#eval powerLoop 3 4  -- 81
+#eval powerLoop 0 3  -- 0
 
 
 -- 연습문제 2.7.7 · 짝수의 합 구하기
@@ -325,9 +325,9 @@ def sumEven (n : Nat) : Nat := Id.run do
     total := total + i
   return total
 
-#eval sumEven 0
-#eval sumEven 6
-#eval sumEven 10
+#eval sumEven 0   -- 0
+#eval sumEven 6   -- 12
+#eval sumEven 10  -- 30
 
 
 -- 연습문제 2.7.8 · 소수 판별하기
@@ -341,11 +341,11 @@ def isPrimeLoop (n : Nat) : Bool := Id.run do
       break
   return prime
 
-#eval isPrimeLoop 0
-#eval isPrimeLoop 1
-#eval isPrimeLoop 2
-#eval isPrimeLoop 15
-#eval isPrimeLoop 17
+#eval isPrimeLoop 0   -- false
+#eval isPrimeLoop 1   -- false
+#eval isPrimeLoop 2   -- true
+#eval isPrimeLoop 15  -- false
+#eval isPrimeLoop 17  -- true
 
 
 -- 연습문제 2.7.9 · 최대공약수 구하기
@@ -358,10 +358,10 @@ def gcdLoop (a b : Nat) : Nat := Id.run do
     y := r
   return x
 
-#eval gcdLoop 48 18
-#eval gcdLoop 12 8
-#eval gcdLoop 17 13
-#eval gcdLoop 10 0
+#eval gcdLoop 48 18  -- 6
+#eval gcdLoop 12 8   -- 4
+#eval gcdLoop 17 13  -- 1
+#eval gcdLoop 10 0   -- 10
 
 
 -- 연습문제 2.7.10 · 삼각수의 구현 방법 비교하기

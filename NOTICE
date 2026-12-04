@@ -1,5 +1,5 @@
 Lean으로 배우는 증명가능한 프로그래밍 · 실습 코드
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae.
 
 아래 파일에서 출처 주석이 붙은 선언은 Lean 4 v4.36.0의 표준 선언을
 교육용으로 다시 적은 것이다. 원본 선언에는 Apache License 2.0이 적용된다.

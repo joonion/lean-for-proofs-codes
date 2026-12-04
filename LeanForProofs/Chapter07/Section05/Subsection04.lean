@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
@@ -13,10 +13,10 @@ def revAcc {α : Type} : List α → List α → List α
   | x :: xs, acc => revAcc xs (x :: acc)
 
 
-#eval revAcc [1, 2, 3] []
-#eval revAcc [1, 2, 3] [7]
-#eval revAcc [1, 2, 3] [7, 8]
-#eval revAcc [1, 2, 3] [7, 8, 9]
+#eval revAcc [1, 2, 3] []         -- [3, 2, 1]
+#eval revAcc [1, 2, 3] [7]        -- [3, 2, 1, 7]
+#eval revAcc [1, 2, 3] [7, 8]     -- [3, 2, 1, 7, 8]
+#eval revAcc [1, 2, 3] [7, 8, 9]  -- [3, 2, 1, 7, 8, 9]
 
 
 theorem revAccGeneral {α : Type} (xs acc : List α) :

@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
@@ -12,8 +12,8 @@ def lengthString : List String → Nat
   | [] => 0
   | _ :: xs => 1 + lengthString xs
 
-#eval lengthNat [10, 20, 30]
-#eval lengthString ["A", "B", "C"]
+#eval lengthNat [10, 20, 30]        -- 3
+#eval lengthString ["A", "B", "C"]  -- 3
 
 
 -- 연습문제 3.4.1 · 순서쌍의 두 값 바꾸기

@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
@@ -13,7 +13,7 @@ def listLengthWithCost {α : Type} : List α → Nat × Nat
     let (result, cost) := listLengthWithCost xs
     (result + 1, cost + 1)
 
-#eval listLengthWithCost [10, 20, 30, 40]
+#eval listLengthWithCost [10, 20, 30, 40]  -- (4, 4)
 
 
 def linearSearchWithCost
@@ -25,9 +25,9 @@ def linearSearchWithCost
       let (result, cost) := linearSearchWithCost target xs
       (result, cost + 1)
 
-#eval linearSearchWithCost 3 [3, 7, 2, 9, 5]
-#eval linearSearchWithCost 9 [3, 7, 2, 9, 5]
-#eval linearSearchWithCost 4 [3, 7, 2, 9, 5]
+#eval linearSearchWithCost 3 [3, 7, 2, 9, 5]  -- (true, 1)
+#eval linearSearchWithCost 9 [3, 7, 2, 9, 5]  -- (true, 4)
+#eval linearSearchWithCost 4 [3, 7, 2, 9, 5]  -- (false, 5)
 
 
 -- 연습문제 9.2.3 · 최댓값과 비교 횟수 함께 구하기

@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
@@ -14,10 +14,10 @@ theorem addZeroA (n : Nat) : n + 0 = n := rfl
 theorem addZeroB : ∀ n : Nat, n + 0 = n :=
   fun n => Eq.refl n
 
-#check addZeroA
-#check addZeroB
-#check addZeroA 5
-#check addZeroB 5
+#check addZeroA    -- addZeroA (n : Nat) : n + 0 = n
+#check addZeroB    -- addZeroB (n : Nat) : n + 0 = n
+#check addZeroA 5  -- addZeroA 5 : 5 + 0 = 5
+#check addZeroB 5  -- addZeroB 5 : 5 + 0 = 5
 
 
 example : ∀ a b c : Nat, a = b → a + c = b + c := by

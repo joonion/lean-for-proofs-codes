@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
@@ -10,11 +10,11 @@ def height : Nat := 20
 def larger : Nat :=
   if width ≥ height then width else height
 
-#eval larger
+#eval larger  -- 20
 
 
-#eval if 3 == 5 then "yes" else "no"
-#eval if 3 = 5 then "yes" else "no"
+#eval if 3 == 5 then "yes" else "no"  -- "no"
+#eval if 3 = 5 then "yes" else "no"   -- "no"
 
 #check (if true then 10 else 20)
 #check (if true then "yes" else "no")
@@ -24,10 +24,10 @@ def larger : Nat :=
 def branchValue : Nat :=
   if true then 10 else 20
 
-#eval branchValue
+#eval branchValue  -- 10
 
 
-#eval 10 + (if 3 < 5 then 1 else 2)
+#eval 10 + (if 3 < 5 then 1 else 2)  -- 11
 #eval
   let adjustment : Nat := if 3 < 5 then 1 else 2
   10 + adjustment

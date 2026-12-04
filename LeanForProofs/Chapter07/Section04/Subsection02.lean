@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
@@ -40,7 +40,7 @@ def revRec {α : Type} : List α → List α
   | [] => []
   | x :: xs => revRec xs ++ [x]
 
-#eval revRec [1, 2, 3, 4]
+#eval revRec [1, 2, 3, 4]  -- [4, 3, 2, 1]
 
 
 theorem reverseLength {α : Type} (xs : List α) :

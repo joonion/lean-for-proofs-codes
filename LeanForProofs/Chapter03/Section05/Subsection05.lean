@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
@@ -21,14 +21,14 @@ def mapList {α β : Type} (f : α → β) : List α → List β
   | [] => []
   | x :: xs => f x :: mapList f xs
 
-#eval mapList double [1, 2, 3, 4]
-#eval mapList square [1, 2, 3, 4]
+#eval mapList double [1, 2, 3, 4]  -- [2, 4, 6, 8]
+#eval mapList square [1, 2, 3, 4]  -- [1, 4, 9, 16]
 #eval mapList (fun n : Nat => toString n) [1, 2, 3]
 
 
 #check @List.map
-#eval List.map square [1, 2, 3, 4]
-#eval [1, 2, 3, 4].map square
+#eval List.map square [1, 2, 3, 4]  -- [1, 4, 9, 16]
+#eval [1, 2, 3, 4].map square       -- [1, 4, 9, 16]
 
 
 def isEven (n : Nat) : Bool :=
@@ -44,8 +44,8 @@ def filterList {α : Type} (p : α → Bool) : List α → List α
   | x :: xs =>
     if p x then x :: filterList p xs else filterList p xs
 
-#eval filterList isEven [1, 2, 3, 4, 5, 6]
-#eval List.filter isEven [1, 2, 3, 4, 5, 6]
+#eval filterList isEven [1, 2, 3, 4, 5, 6]   -- [2, 4, 6]
+#eval List.filter isEven [1, 2, 3, 4, 5, 6]  -- [2, 4, 6]
 
 
 def sumList : List Nat → Nat
@@ -62,8 +62,8 @@ def foldRight {α β : Type} (f : α → β → β) (init : β) :
   | [] => init
   | x :: xs => f x (foldRight f init xs)
 
-#eval foldRight (· + ·) 0 [1, 2, 3, 4]
-#eval foldRight (· * ·) 1 [1, 2, 3, 4]
+#eval foldRight (· + ·) 0 [1, 2, 3, 4]  -- 10
+#eval foldRight (· * ·) 1 [1, 2, 3, 4]  -- 24
 
 
 def foldLeft {α β : Type} (f : β → α → β) (acc : β) :
@@ -71,11 +71,11 @@ def foldLeft {α β : Type} (f : β → α → β) (acc : β) :
   | [] => acc
   | x :: xs => foldLeft f (f acc x) xs
 
-#eval foldLeft (· + ·) 0 [1, 2, 3, 4]
+#eval foldLeft (· + ·) 0 [1, 2, 3, 4]  -- 10
 
 
-#eval List.foldr (fun x y : Int => x - y) 0 [1, 2, 3]
-#eval List.foldl (fun x y : Int => x - y) 0 [1, 2, 3]
+#eval List.foldr (fun x y : Int => x - y) 0 [1, 2, 3]  -- 2
+#eval List.foldl (fun x y : Int => x - y) 0 [1, 2, 3]  -- -6
 
 
 -- 연습문제 3.5.4 · 리스트의 길이와 변환을 foldr로 표현하기

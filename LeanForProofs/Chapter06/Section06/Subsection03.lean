@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
@@ -35,7 +35,7 @@ theorem evenAdd (a b : Nat)
 
 def solution : { n : Nat // n + 1 = 5 } := ⟨4, rfl⟩
 
-#eval solution.val
+#eval solution.val  -- 4
 
 
 -- 연습문제 6.6.3 · 존재 명제의 도입과 제거

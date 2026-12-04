@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
@@ -10,36 +10,36 @@ import LeanForProofs.Chapter05.Section06.Subsection05
 
 
 -- 연습문제 5.1.1 · 식의 타입 구분하기
-#check 3 + 4
-#check 7
-#check 3 + 4 = 7
-#check 3 + 4 = 8
-#check 3 + 4 == 8
-#eval 3 + 4 == 8
+#check 3 + 4       -- 3 + 4 : Nat
+#check 7           -- 7 : Nat
+#check 3 + 4 = 7   -- 3 + 4 = 7 : Prop
+#check 3 + 4 = 8   -- 3 + 4 = 8 : Prop
+#check 3 + 4 == 8  -- 3 + 4 == 8 : Bool
+#eval 3 + 4 == 8   -- false
 
 
 -- 연습문제 5.1.2 · 정의적 등식 확인하기
-#reduce fiveNat + 1
-#reduce (fun x : Nat => x * 2) (fiveNat - 2)
-#reduce (fiveNat, 8).2
+#reduce fiveNat + 1                           -- 6
+#reduce (fun x : Nat => x * 2) (fiveNat - 2)  -- 6
+#reduce (fiveNat, 8).2                        -- 8
 
 
 #check (smallIndex : Fin (1 + 4))
 
 
 -- 연습문제 5.1.3 · Eq와 =의 관계 이해하기
-#check Eq true false
-#check true = true
-#check Eq true true
-#check true = false
+#check Eq true false  -- true = false : Prop
+#check true = true    -- true = true : Prop
+#check Eq true true   -- true = true : Prop
+#check true = false   -- true = false : Prop
 
 
 -- 연습문제 5.1.4 · 증명 항의 타입 확인하기
-#check Eq.refl 8
+#check Eq.refl 8  -- Eq.refl 8 : 8 = 8
 
 theorem twiceFour : 4 + 4 = 8 := Eq.refl 8
 
-#check twiceFour
+#check twiceFour  -- twiceFour : 4 + 4 = 8
 
 
 -- 연습문제 5.1.5 · rfl로 증명할 수 있는 등식 판별하기
@@ -100,7 +100,7 @@ example : 4 + 0 = 0 + 4 := by
 
 
 -- 연습문제 5.3.1 · 등식의 기본 성질에 관한 타입 해석하기
-#check @Eq.refl
+#check @Eq.refl  -- ∀ {α : Sort u_1} (a : α), a = a
 #check @Eq.symm
 #check @Eq.trans
 
@@ -342,8 +342,8 @@ example (a b : Nat) (h : 1 * a = b) : a = 0 + b := by
 
 
 -- 연습문제 5.7.5 · 결정 절차를 이용하여 증명하기
-#eval decide (31 % 6 = 1)
-#eval decide (31 % 6 = 2)
+#eval decide (31 % 6 = 1)  -- true
+#eval decide (31 % 6 = 2)  -- false
 
 example : 31 % 6 = 1 := by
   decide

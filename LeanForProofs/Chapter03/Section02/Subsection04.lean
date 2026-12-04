@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
@@ -19,10 +19,10 @@ def factorialAux : Nat → Nat → Nat
 def factorialTR (n : Nat) : Nat :=
   factorialAux n 1
 
-#eval factorial 5
-#eval factorialTR 5
-#eval factorial 10
-#eval factorialTR 10
+#eval factorial 5     -- 120
+#eval factorialTR 5   -- 120
+#eval factorial 10    -- 3628800
+#eval factorialTR 10  -- 3628800
 
 
 -- 연습문제 3.2.4 · 자연수의 합을 꼬리 재귀로 구하기

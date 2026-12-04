@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
@@ -8,7 +8,7 @@ import LeanForProofs.Chapter04.Section07.Subsection03
 
 
 #check IndexedList
-#check @IndexedList.nil
+#check @IndexedList.nil  -- {α : Type u_1} → IndexedList α 0
 #check @IndexedList.cons
 
 
@@ -29,7 +29,7 @@ def IndexedList.length {α : Type u} {n : Nat}
     (_ : IndexedList α n) : Nat :=
   n
 
-#eval indexedThree.length
+#eval indexedThree.length  -- 3
 
 
 def IndexedList.map {α β : Type u}

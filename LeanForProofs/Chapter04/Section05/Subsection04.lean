@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
@@ -10,8 +10,8 @@ def dataIdentity (α : Type) : α → α :=
 theorem proofIdentity (P : Prop) : P → P :=
   fun h => h
 
-#check dataIdentity Nat
-#check proofIdentity True
+#check dataIdentity Nat    -- dataIdentity Nat : Nat → Nat
+#check proofIdentity True  -- True → True
 
 
 theorem applyProof (P Q : Prop)

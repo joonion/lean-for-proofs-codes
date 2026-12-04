@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
@@ -9,10 +9,10 @@ def fib : Nat → Nat
   | 1 => 1
   | n + 2 => fib (n + 1) + fib n
 
-#eval fib 0
-#eval fib 1
-#eval fib 5
-#eval fib 8
+#eval fib 0  -- 0
+#eval fib 1  -- 1
+#eval fib 5  -- 5
+#eval fib 8  -- 21
 
 
 theorem fibUpperBound (n : Nat) :

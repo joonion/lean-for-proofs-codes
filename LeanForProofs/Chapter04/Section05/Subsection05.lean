@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
@@ -13,15 +13,15 @@ def number : Nat := 5
 theorem sumIsFive : P :=
   proofIdentity P hP
 
-#check number
-#check P
-#check sumIsFive
+#check number     -- number : Nat
+#check P          -- P : Prop
+#check sumIsFive  -- sumIsFive : P
 
 
 theorem anotherProof : 2 + 3 = 5 :=
   sumIsFive
 
-#check anotherProof
+#check anotherProof  -- anotherProof : 2 + 3 = 5
 
 example : P := sumIsFive
 example : Nat := number + 1
@@ -43,7 +43,7 @@ theorem positiveValueProof : positiveValue > 0 :=
 def positiveNumber : {n : Nat // n > 0} :=
   ⟨positiveValue, positiveValueProof⟩
 
-#check positiveNumber
+#check positiveNumber  -- positiveNumber : { n // n > 0 }
 
 
 -- 연습문제 4.5.3 · 함수를 이용하여 증명 항 구성하기

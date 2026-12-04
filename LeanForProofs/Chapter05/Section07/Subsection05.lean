@@ -1,15 +1,15 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
 
-#check 12 * 12 = 144
-#eval decide (12 * 12 = 144)
-#eval decide (12 * 12 = 145)
+#check 12 * 12 = 144          -- 12 * 12 = 144 : Prop
+#eval decide (12 * 12 = 144)  -- true
+#eval decide (12 * 12 = 145)  -- false
 
 
-#check Decidable
+#check Decidable  -- Decidable (p : Prop) : Type
 #check (inferInstance : Decidable (12 * 12 = 144))
 #print Decidable
 

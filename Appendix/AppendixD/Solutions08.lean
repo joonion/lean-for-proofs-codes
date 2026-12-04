@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
@@ -25,13 +25,13 @@ example (a b : Nat) :
   unfold maxCandidate
   omega
 
-#eval maxCandidate 2 4
-#eval maxOfTwo 2 4
+#eval maxCandidate 2 4  -- 6
+#eval maxOfTwo 2 4      -- 4
 
 
 -- 연습문제 8.1.3 · 잘못된 프로그램의 반례 찾기
-#eval maxOfTwoWrong 1 0
-#eval maxOfTwo 1 0
+#eval maxOfTwoWrong 1 0  -- 0
+#eval maxOfTwo 1 0       -- 1
 
 
 -- 연습문제 8.1.4 · 정수 절댓값 함수의 정확성
@@ -317,7 +317,7 @@ theorem findIndex_correct (target : Nat) (xs : List Nat) :
 
 
 -- 연습문제 8.6.1 · 삽입 정렬의 실행 과정 추적
-#eval insertionSort [3, 2, 1, 2]
+#eval insertionSort [3, 2, 1, 2]  -- [1, 2, 2, 3]
 
 
 -- 연습문제 8.6.2 · 오름차순 조건 판별
@@ -498,8 +498,8 @@ def practiceExpr : BExpr :=
 
 
 -- 연습문제 8.7.2 · 변수 할당을 바꾸어 식 계산하기
-#eval eval (fun n => n == 1) practiceExpr
-#eval eval sampleEnv practiceExpr
+#eval eval (fun n => n == 1) practiceExpr  -- true
+#eval eval sampleEnv practiceExpr          -- false
 
 
 -- 연습문제 8.7.3 · 드모르간 법칙을 의미적 동등성으로 증명하기

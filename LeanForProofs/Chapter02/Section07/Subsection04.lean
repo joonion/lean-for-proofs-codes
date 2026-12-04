@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
@@ -12,6 +12,6 @@ def triangularWhile (n : Nat) : Nat := Id.run do
     i := i + 1
   return total
 
-#eval triangularWhile 0
-#eval triangularWhile 3
-#eval triangularWhile 5
+#eval triangularWhile 0  -- 0
+#eval triangularWhile 3  -- 6
+#eval triangularWhile 5  -- 15

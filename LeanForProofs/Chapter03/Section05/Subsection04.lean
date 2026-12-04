@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
@@ -23,22 +23,22 @@ def doubleTwice (x : Nat) : Nat :=
 def twice {α : Type} (f : α → α) (x : α) : α :=
   f (f x)
 
-#eval twice increment 5
-#eval twice double 5
-#eval twice square 5
+#eval twice increment 5  -- 7
+#eval twice double 5     -- 20
+#eval twice square 5     -- 625
 
 
 def addFive : Nat → Nat := makeAdder 5
 
-#eval addFive 10
+#eval addFive 10  -- 15
 
 
 def applyN {α : Type} (f : α → α) : Nat → α → α
   | 0, x => x
   | n + 1, x => f (applyN f n x)
 
-#eval applyN increment 5 0
-#eval applyN double 4 1
+#eval applyN increment 5 0  -- 5
+#eval applyN double 4 1     -- 16
 
 
 -- 연습문제 3.5.3 · 이진 트리의 잎에 함수 적용하기

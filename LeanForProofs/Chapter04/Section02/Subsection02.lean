@@ -1,14 +1,14 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
 
-#check Type
-#check Type 0
-#check Type 1
-#check Type 2
-#check Type 3
+#check Type    -- Type : Type 1
+#check Type 0  -- Type : Type 1
+#check Type 1  -- Type 1 : Type 2
+#check Type 2  -- Type 2 : Type 3
+#check Type 3  -- Type 3 : Type 4
 
 
 def T₀ : Type := Nat
@@ -16,13 +16,13 @@ def T₁ : Type 1 := Type
 
 
 def T₂ : Type := Nat
-#check T₂
+#check T₂  -- T₂ : Type
 
 
-#check List
-#check List Nat
-#check List Type
-#check List (Type 1)
+#check List           -- List.{u} (α : Type u) : Type u
+#check List Nat       -- List Nat : Type
+#check List Type      -- List Type : Type 1
+#check List (Type 1)  -- List (Type 1) : Type 2
 
 
 -- 연습문제 4.2.1 · 유니버스 수준 확인하기

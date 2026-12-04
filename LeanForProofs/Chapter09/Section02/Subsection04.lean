@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
@@ -23,8 +23,8 @@ namespace AlgorithmCost
 
 def incorrectCost {α : Type} (_ : List α) : Nat := 0
 
-#eval incorrectCost [10]
-#eval listLengthCost [10]
+#eval incorrectCost [10]   -- 0
+#eval listLengthCost [10]  -- 1
 
 
 #check

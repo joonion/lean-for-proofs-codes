@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
@@ -14,10 +14,10 @@ def triangularFast (n : Nat) : Nat :=
   n * (n + 1) / 2
 
 
-#eval (triangular 10, triangularFast 10)
+#eval (triangular 10, triangularFast 10)  -- (55, 55)
 
 
-#eval (triangular 100, triangularFast 100)
+#eval (triangular 100, triangularFast 100)  -- (5050, 5050)
 
 
 def triangularSpec (n result : Nat) : Prop :=

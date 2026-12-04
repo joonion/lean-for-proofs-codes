@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
@@ -12,8 +12,8 @@ def smallestDivisor (n : Nat) : Nat := Id.run do
       break
   return result
 
-#eval smallestDivisor 15
-#eval smallestDivisor 17
+#eval smallestDivisor 15  -- 3
+#eval smallestDivisor 17  -- 17
 
 
 def sumOdd (n : Nat) : Nat := Id.run do
@@ -24,4 +24,4 @@ def sumOdd (n : Nat) : Nat := Id.run do
     total := total + i
   return total
 
-#eval sumOdd 10
+#eval sumOdd 10  -- 25

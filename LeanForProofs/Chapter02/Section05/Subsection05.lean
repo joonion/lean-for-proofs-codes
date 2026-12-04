@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
@@ -9,7 +9,7 @@ def oneOrMany : String :=
   | 1 => "one"
   | _ => "many"
 
-#eval oneOrMany
+#eval oneOrMany  -- "one"
 
 
 def bitValue : Nat :=
@@ -17,7 +17,7 @@ def bitValue : Nat :=
   | true => 1
   | false => 0
 
-#eval bitValue
+#eval bitValue  -- 1
 
 
 def categoryInput : Nat := 1

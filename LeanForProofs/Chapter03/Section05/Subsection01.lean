@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
@@ -9,12 +9,12 @@ def square (x : Nat) : Nat :=
 
 def f : Nat → Nat := square
 
-#check square
-#check square 5
-#check f
-#check f 5
-#eval square 5
-#eval f 5
+#check square    -- HigherOrderValues.square (x : Nat) : Nat
+#check square 5  -- square 5 : Nat
+#check f         -- HigherOrderValues.f : Nat → Nat
+#check f 5       -- f 5 : Nat
+#eval square 5   -- 25
+#eval f 5        -- 25
 
 
 def increment (x : Nat) : Nat :=
@@ -26,4 +26,4 @@ def double (x : Nat) : Nat :=
 def operations : List (Nat → Nat) :=
   [increment, double, square]
 
-#eval operations.length
+#eval operations.length  -- 3

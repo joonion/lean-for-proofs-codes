@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
@@ -16,9 +16,9 @@ def linearSearchCost (target : Nat) : List Nat → Nat
     if x == target then 1
     else linearSearchCost target xs + 1
 
-#eval linearSearchCost 3 [3, 7, 2, 9, 5]
-#eval linearSearchCost 9 [3, 7, 2, 9, 5]
-#eval linearSearchCost 4 [3, 7, 2, 9, 5]
+#eval linearSearchCost 3 [3, 7, 2, 9, 5]  -- 1
+#eval linearSearchCost 9 [3, 7, 2, 9, 5]  -- 4
+#eval linearSearchCost 4 [3, 7, 2, 9, 5]  -- 5
 
 
 theorem linearSearchCost_eq_withCost

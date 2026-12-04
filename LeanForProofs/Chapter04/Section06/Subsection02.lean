@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
@@ -25,7 +25,7 @@ def eight : EvenNat := ⟨8, rfl⟩
 def twelve : EvenNat :=
   ⟨12, rfl⟩
 
-#check twelve
+#check twelve  -- twelve : EvenNat
 
 
 def makePositive (n : Nat) (h : n > 0) : PositiveNat :=

@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
@@ -27,6 +27,6 @@ private def triangularFor (n : Nat) : Nat := Id.run do
 #check (triangularWhile : Nat → Nat)
 #check (triangularFor : Nat → Nat)
 
-#eval triangularRec 5
-#eval triangularWhile 5
-#eval triangularFor 5
+#eval triangularRec 5    -- 15
+#eval triangularWhile 5  -- 15
+#eval triangularFor 5    -- 15

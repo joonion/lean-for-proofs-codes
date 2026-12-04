@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
@@ -8,8 +8,8 @@ import LeanForProofs.Chapter07.Section02.Subsection03
 import LeanForProofs.Chapter07.Section05.Subsection01
 
 
-#eval sumAcc [] 5
-#eval sumRec []
+#eval sumAcc [] 5  -- 5
+#eval sumRec []    -- 0
 
 #check ∀ (xs : List Nat) (acc : Nat),
   sumAcc xs acc = acc + sumRec xs

@@ -1,11 +1,11 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
 
-#check 2 + 3 = 5
-#check 2 + 3 = 6
+#check 2 + 3 = 5  -- 2 + 3 = 5 : Prop
+#check 2 + 3 = 6  -- 2 + 3 = 6 : Prop
 
 
 theorem first_proof : 2 + 3 = 5 := by

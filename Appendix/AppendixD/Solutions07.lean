@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
@@ -26,12 +26,12 @@ namespace Chapter07Solutions
 open Chapter07Square
 
 
-#check (square 0 = 0 * 0)
+#check (square 0 = 0 * 0)  -- square 0 = 0 * 0 : Prop
 
 section
 variable (n : Nat)
 
-#check (square n = n * n)
+#check (square n = n * n)  -- square n = n * n : Prop
 #check (square (n + 1) = (n + 1) * (n + 1))
 end
 
@@ -58,7 +58,7 @@ example (n : Nat) : 0 + n = n := by
 
 
 -- 연습문제 7.2.3 · 0과 자연수의 곱
-#check Nat.mul_zero
+#check Nat.mul_zero  -- Nat.mul_zero (n : Nat) : n * 0 = 0
 #check Nat.mul_succ
 
 theorem zeroMul (n : Nat) : 0 * n = 0 := by

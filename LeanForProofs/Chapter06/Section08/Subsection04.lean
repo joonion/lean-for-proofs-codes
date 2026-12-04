@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
@@ -13,11 +13,11 @@ def InRange (n : Nat) : Prop :=
 def isInRange (n : Nat) : Bool :=
   decide (2 ≤ n) && decide (n < 10)
 
-#eval isInRange 1
-#eval isInRange 2
-#eval isInRange 5
-#eval isInRange 9
-#eval isInRange 10
+#eval isInRange 1   -- false
+#eval isInRange 2   -- true
+#eval isInRange 5   -- true
+#eval isInRange 9   -- true
+#eval isInRange 10  -- false
 
 
 theorem isInRangeCorrect (n : Nat) :

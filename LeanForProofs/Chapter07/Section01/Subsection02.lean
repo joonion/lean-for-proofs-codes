@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
@@ -18,12 +18,12 @@ inductive Nat where
 end Chapter07NaturalNumbers
 
 
-#check Nat.zero
-#check Nat.succ
+#check Nat.zero  -- Nat.zero : Nat
+#check Nat.succ  -- Nat.succ (n : Nat) : Nat
 
-#eval Nat.zero
-#eval Nat.succ Nat.zero
-#eval Nat.succ (Nat.succ Nat.zero)
+#eval Nat.zero                      -- 0
+#eval Nat.succ Nat.zero             -- 1
+#eval Nat.succ (Nat.succ Nat.zero)  -- 2
 
 
 #check Nat.rec

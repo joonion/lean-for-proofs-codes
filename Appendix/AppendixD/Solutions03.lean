@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
@@ -17,9 +17,9 @@ private def doubleWithPrint (n : Nat) : IO Nat := do
   return n + n
 
 
-#check (double)
-#check (doubleWithPrint)
-#eval double 3
+#check (double)           -- double : Nat → Nat
+#check (doubleWithPrint)  -- doubleWithPrint : Nat → IO Nat
+#eval double 3            -- 6
 #eval doubleWithPrint 3
 
 
@@ -28,7 +28,7 @@ private def cube (x : Nat) : Nat :=
   x * x * x
 
 
-#eval cube (2 + 1)
+#eval cube (2 + 1)  -- 27
 
 
 -- 연습문제 3.1.3 · 두 배를 만드는 식 비교하기
@@ -39,10 +39,10 @@ private def double₂ (n : Nat) : Nat :=
   2 * n
 
 
-#eval double₁ 0
-#eval double₂ 0
-#eval double₁ 7
-#eval double₂ 7
+#eval double₁ 0  -- 0
+#eval double₂ 0  -- 0
+#eval double₁ 7  -- 14
+#eval double₂ 7  -- 14
 
 
 -- 연습문제 3.2.1 · 거듭제곱의 재귀 호출 따라가기
@@ -50,7 +50,7 @@ def power (a : Nat) : Nat → Nat
   | 0 => 1
   | n + 1 => a * power a n
 
-#eval power 2 5
+#eval power 2 5  -- 32
 
 
 -- 연습문제 3.2.2 · 처음 몇 개의 양의 홀수 더하기
@@ -58,11 +58,11 @@ def sumOdd : Nat → Nat
   | 0 => 0
   | n + 1 => sumOdd n + (2 * n + 1)
 
-#eval sumOdd 0
-#eval sumOdd 1
-#eval sumOdd 2
-#eval sumOdd 3
-#eval sumOdd 5
+#eval sumOdd 0  -- 0
+#eval sumOdd 1  -- 1
+#eval sumOdd 2  -- 4
+#eval sumOdd 3  -- 9
+#eval sumOdd 5  -- 25
 
 
 -- 연습문제 3.2.4 · 자연수의 합을 꼬리 재귀로 구하기
@@ -78,10 +78,10 @@ def sumToAux : Nat → Nat → Nat
 def sumToTR (n : Nat) : Nat :=
   sumToAux n 0
 
-#eval (sumTo 0, sumToTR 0)
-#eval (sumTo 1, sumToTR 1)
-#eval (sumTo 4, sumToTR 4)
-#eval (sumTo 10, sumToTR 10)
+#eval (sumTo 0, sumToTR 0)    -- (0, 0)
+#eval (sumTo 1, sumToTR 1)    -- (1, 1)
+#eval (sumTo 4, sumToTR 4)    -- (10, 10)
+#eval (sumTo 10, sumToTR 10)  -- (55, 55)
 
 
 -- 연습문제 3.2.5 · 기저 사례에 닿도록 재귀 호출 고치기
@@ -89,9 +89,9 @@ def countdown : Nat → Nat
   | 0 => 0
   | n + 1 => countdown n
 
-#eval countdown 0
-#eval countdown 1
-#eval countdown 3
+#eval countdown 0  -- 0
+#eval countdown 1  -- 0
+#eval countdown 3  -- 0
 
 
 -- 연습문제 3.3.1 · 직사각형의 넓이와 둘레 구하기
@@ -106,17 +106,17 @@ def rectangleArea (r : Rectangle) : Nat :=
 def rectanglePerimeter (r : Rectangle) : Nat :=
   2 * (r.width + r.height)
 
-#eval rectangleArea { width := 3, height := 4 }
-#eval rectanglePerimeter { width := 3, height := 4 }
+#eval rectangleArea { width := 3, height := 4 }       -- 12
+#eval rectanglePerimeter { width := 3, height := 4 }  -- 14
 
 
 -- 연습문제 3.3.2 · 몫이 있는 경우만 돌려주기
 def safeDiv (x y : Nat) : Option Nat :=
   if y = 0 then none else some (x / y)
 
-#eval safeDiv 12 3
-#eval safeDiv 7 2
-#eval safeDiv 7 0
+#eval safeDiv 12 3  -- some 4
+#eval safeDiv 7 2   -- some 3
+#eval safeDiv 7 0   -- none
 
 
 -- 연습문제 3.3.3 · 방향을 시계 방향으로 돌리기
@@ -133,10 +133,10 @@ def turnRight : Direction → Direction
   | .south => .west
   | .west => .north
 
-#eval turnRight .north
-#eval turnRight .east
-#eval turnRight .south
-#eval turnRight .west
+#eval turnRight .north  -- Direction.east
+#eval turnRight .east   -- Direction.south
+#eval turnRight .south  -- Direction.west
+#eval turnRight .west   -- Direction.north
 
 
 -- 연습문제 3.3.4 · 그림의 이진 트리를 코드로 만들기
@@ -164,9 +164,9 @@ def lengthList : List Nat → Nat
   | [] => 0
   | _ :: xs => 1 + lengthList xs
 
-#eval lengthList []
-#eval lengthList [1]
-#eval lengthList [1, 2, 3, 4]
+#eval lengthList []            -- 0
+#eval lengthList [1]           -- 1
+#eval lengthList [1, 2, 3, 4]  -- 4
 
 
 -- 연습문제 3.3.6 · 이진 트리의 높이 구하기
@@ -175,16 +175,16 @@ def treeHeight : NatTree → Nat
   | .node left right =>
     1 + max (treeHeight left) (treeHeight right)
 
-#eval treeHeight (.leaf 7)
-#eval treeHeight sampleTree
+#eval treeHeight (.leaf 7)   -- 0
+#eval treeHeight sampleTree  -- 2
 
 
 -- 연습문제 3.4.1 · 순서쌍의 두 값 바꾸기
 def swap (α β : Type) (p : α × β) : β × α :=
   (p.2, p.1)
 
-#eval swap Nat Bool (3, true)
-#eval swap String Nat ("Lean", 4)
+#eval swap Nat Bool (3, true)      -- (true, 3)
+#eval swap String Nat ("Lean", 4)  -- (4, "Lean")
 
 
 -- 연습문제 3.4.2 · 여러 타입의 리스트 연결하기
@@ -192,8 +192,8 @@ def appendPoly {α : Type} : List α → List α → List α
   | [], ys => ys
   | x :: xs, ys => x :: appendPoly xs ys
 
-#eval appendPoly [1, 2] [3, 4]
-#eval appendPoly ["A", "B"] ["C"]
+#eval appendPoly [1, 2] [3, 4]         -- [1, 2, 3, 4]
+#eval appendPoly ["A", "B"] ["C"]      -- ["A", "B", "C"]
 #eval appendPoly [true] [false, true]
 
 
@@ -208,12 +208,12 @@ def mirrorTree {α : Type} : BinaryTree α → BinaryTree α
 
 
 -- 연습문제 3.5.1 · 람다 식으로 함수 만들기
-#check fun (n : Nat) => 3 * n
+#check fun (n : Nat) => 3 * n  -- fun n => 3 * n : Nat → Nat
 #check fun (x y : Nat) => x * x + y * y
 #check fun (p : Nat × Bool) => (p.2, p.1)
 
-#eval (fun (n : Nat) => 3 * n) 4
-#eval (fun (x y : Nat) => x * x + y * y) 3 4
+#eval (fun (n : Nat) => 3 * n) 4              -- 12
+#eval (fun (x y : Nat) => x * x + y * y) 3 4  -- 25
 #eval (fun (p : Nat × Bool) => (p.2, p.1)) (3, true)
 
 
@@ -227,10 +227,10 @@ def powerOfThree : Nat → Nat := power 3
 
 #check powerOfTwo
 #check powerOfThree
-#eval powerOfTwo 4
-#eval powerOfThree 4
-#eval power 2 3
-#eval (fun x => power x 2) 3
+#eval powerOfTwo 4            -- 16
+#eval powerOfThree 4          -- 81
+#eval power 2 3               -- 8
+#eval (fun x => power x 2) 3  -- 9
 
 
 end PowerApplication
@@ -254,19 +254,19 @@ def mapByFold {α β : Type} (f : α → β) :
     List α → List β :=
   List.foldr (fun x ys => f x :: ys) []
 
-#eval lengthByFold [true, false, true]
-#eval lengthByFold ([] : List Nat)
+#eval lengthByFold [true, false, true]  -- 3
+#eval lengthByFold ([] : List Nat)      -- 0
 #eval mapByFold (fun n : Nat => toString n) [3, 1, 4]
-#eval mapByFold (fun n : Nat => toString n) []
+#eval mapByFold (fun n : Nat => toString n) []  -- []
 
 
 -- 연습문제 3.5.5 · 호너의 방법으로 다항식 계산하기
 def evalPoly (x : Nat) (coeffs : List Nat) : Nat :=
   List.foldr (fun a r => a + x * r) 0 coeffs
 
-#eval evalPoly 2 [1, 2, 3]
-#eval evalPoly 3 [1, 2, 3]
-#eval evalPoly 5 []
+#eval evalPoly 2 [1, 2, 3]  -- 17
+#eval evalPoly 3 [1, 2, 3]  -- 34
+#eval evalPoly 5 []         -- 0
 
 
 namespace BooleanCaseStudy
@@ -282,9 +282,9 @@ def env1 (n : Nat) : Bool := n == 0
 def env2 (n : Nat) : Bool := n == 0 || n == 1
 def env3 (n : Nat) : Bool := n == 1 || n == 2
 
-#eval BoolExpr.eval env1 exerciseExpr
-#eval BoolExpr.eval env2 exerciseExpr
-#eval BoolExpr.eval env3 exerciseExpr
+#eval BoolExpr.eval env1 exerciseExpr  -- true
+#eval BoolExpr.eval env2 exerciseExpr  -- false
+#eval BoolExpr.eval env3 exerciseExpr  -- true
 
 
 -- 연습문제 3.6.2 · 불리언 식의 노드 수 세기
@@ -295,8 +295,8 @@ def BoolExpr.size : BoolExpr → Nat
   | .conj a b => 1 + BoolExpr.size a + BoolExpr.size b
   | .disj a b => 1 + BoolExpr.size a + BoolExpr.size b
 
-#eval BoolExpr.size expr
-#eval BoolExpr.size (BoolExpr.simplify expr)
+#eval BoolExpr.size expr                      -- 7
+#eval BoolExpr.size (BoolExpr.simplify expr)  -- 3
 
 
 -- 연습문제 3.6.3 · 잘못된 단순화 규칙의 반례 찾기
@@ -304,8 +304,8 @@ def before : BoolExpr := .disj p (.lit true)
 def after : BoolExpr := p
 def allFalse : Nat → Bool := fun _ => false
 
-#eval BoolExpr.eval allFalse before
-#eval BoolExpr.eval allFalse after
+#eval BoolExpr.eval allFalse before  -- true
+#eval BoolExpr.eval allFalse after   -- false
 
 
 end BooleanCaseStudy

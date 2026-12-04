@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
@@ -22,8 +22,8 @@ def eval (env : Env) : BExpr → Bool
   | .conj a b => eval env a && eval env b
   | .disj a b => eval env a || eval env b
 
-#eval eval sampleEnv sampleExpr
-#eval eval (fun _ => false) sampleExpr
+#eval eval sampleEnv sampleExpr         -- true
+#eval eval (fun _ => false) sampleExpr  -- false
 
 
 end BooleanSimplification

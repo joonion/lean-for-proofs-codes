@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
@@ -7,8 +7,8 @@ SPDX-License-Identifier: Apache-2.0
 section
 variable (P Q : Prop)
 
-#check (P ∧ Q)
-#check And P Q
+#check (P ∧ Q)  -- P ∧ Q : Prop
+#check And P Q  -- P ∧ Q : Prop
 #print And
 end
 

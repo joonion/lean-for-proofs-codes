@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
@@ -9,10 +9,10 @@ import LeanForProofs.Chapter06.Section08.Subsection03
 
 
 -- 연습문제 6.1.1 · 명제와 증명 구분하기
-#check (2 + 3)
-#check (2 + 3 = 5)
-#check (2 + 3 = 6)
-#check (rfl : 2 + 3 = 5)
+#check (2 + 3)            -- 2 + 3 : Nat
+#check (2 + 3 = 5)        -- 2 + 3 = 5 : Prop
+#check (2 + 3 = 6)        -- 2 + 3 = 6 : Prop
+#check (rfl : 2 + 3 = 5)  -- rfl : 2 + 3 = 2 + 3
 
 
 -- 연습문제 6.1.2 · 가정과 목표 파악하기
@@ -164,7 +164,7 @@ example (P Q R : Prop) (hpq : P → Q)
 -- 연습문제 6.5.1 · 술어와 전칭 명제의 표현
 def LessThanTen (n : Nat) : Prop := n < 10
 
-#check LessThanTen 5
+#check LessThanTen 5  -- LessThanTen 5 : Prop
 #check (∀ n : Nat, LessThanTen n)
 #check (∀ n : Nat, LessThanTen n → n < 11)
 
@@ -191,9 +191,9 @@ example (α : Type) (P Q : α → Prop) :
 
 
 -- 연습문제 6.6.1 · 존재 명제의 표현
-#check (∃ n : Nat, n * n = 9)
+#check (∃ n : Nat, n * n = 9)     -- ∃ n, n * n = 9 : Prop
 #check (∃ a b : Nat, a + b = 10)
-#check (∃ n : Nat, n < 0)
+#check (∃ n : Nat, n < 0)         -- ∃ n, n < 0 : Prop
 #check (∀ n : Nat, ∃ m : Nat, n < m)
 
 
@@ -301,9 +301,9 @@ example (α : Type) (P : α → Prop) :
 
 
 -- 연습문제 6.8.1 · 명제와 계산 결과 구분하기
-#eval (5 == 5)
-#eval decide (3 < 7)
-#eval (true && false)
+#eval (5 == 5)         -- true
+#eval decide (3 < 7)   -- true
+#eval (true && false)  -- false
 
 
 -- 연습문제 6.8.2 · 계산을 이용한 증명
@@ -333,9 +333,9 @@ theorem isOutsideRangeCorrect (n : Nat) :
     (n ≤ 5 ∨ 15 ≤ n)
   exact decideCorrect (n ≤ 5 ∨ 15 ≤ n)
 
-#eval isOutsideRange 4
-#eval isOutsideRange 5
-#eval isOutsideRange 6
-#eval isOutsideRange 14
-#eval isOutsideRange 15
-#eval isOutsideRange 16
+#eval isOutsideRange 4   -- true
+#eval isOutsideRange 5   -- true
+#eval isOutsideRange 6   -- false
+#eval isOutsideRange 14  -- false
+#eval isOutsideRange 15  -- true
+#eval isOutsideRange 16  -- true

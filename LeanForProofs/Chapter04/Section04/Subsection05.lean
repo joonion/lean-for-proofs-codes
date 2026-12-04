@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
@@ -15,8 +15,8 @@ def choose (b : Bool) : ChoiceType b :=
 #check choose
 #check choose true
 #check choose false
-#eval (choose true : Nat)
-#eval (choose false : String)
+#eval (choose true : Nat)      -- 0
+#eval (choose false : String)  -- "Lean"
 
 
 def fixedChoice (b : Bool) : ChoiceType b :=
@@ -24,28 +24,28 @@ def fixedChoice (b : Bool) : ChoiceType b :=
   | true => (0 : Nat)
   | false => "Lean"
 
-#eval (fixedChoice true : Nat)
-#eval (fixedChoice false : String)
+#eval (fixedChoice true : Nat)      -- 0
+#eval (fixedChoice false : String)  -- "Lean"
 
 
 def zeroIndex (n : Nat) : Fin (n + 1) :=
   0
 
 #check zeroIndex
-#check zeroIndex 3
-#check zeroIndex 5
-#eval (zeroIndex 3).val
-#eval (zeroIndex 5).val
+#check zeroIndex 3       -- zeroIndex 3 : Fin (3 + 1)
+#check zeroIndex 5       -- zeroIndex 5 : Fin (5 + 1)
+#eval (zeroIndex 3).val  -- 0
+#eval (zeroIndex 5).val  -- 0
 
 
-#eval (5 : Fin 3).val
+#eval (5 : Fin 3).val  -- 2
 
 
 def AddZeroSpec (n : Nat) : Prop :=
   n + 0 = n
 
-#check AddZeroSpec
-#check AddZeroSpec 3
+#check AddZeroSpec    -- AddZeroSpec (n : Nat) : Prop
+#check AddZeroSpec 3  -- AddZeroSpec 3 : Prop
 #check (n : Nat) → AddZeroSpec n
 
 

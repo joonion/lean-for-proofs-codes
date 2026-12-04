@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
@@ -29,8 +29,8 @@ def SubPre (a b : Nat) : Prop :=
 def SubPost (a b r : Nat) : Prop :=
   r + b = a
 
-#eval subtract 7 3
-#eval subtract 3 7
+#eval subtract 7 3  -- 4
+#eval subtract 3 7  -- 0
 
 theorem subtract_correct (a b : Nat)
     (h : SubPre a b) :

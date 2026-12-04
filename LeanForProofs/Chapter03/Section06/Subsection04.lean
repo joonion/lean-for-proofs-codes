@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
@@ -47,8 +47,8 @@ def BoolExpr.simplify : BoolExpr → BoolExpr
 #eval BoolExpr.simplify expr
 #eval BoolExpr.simplify (.neg (.conj (.lit false) p))
 
-#eval BoolExpr.eval env expr
-#eval BoolExpr.eval env (BoolExpr.simplify expr)
+#eval BoolExpr.eval env expr                      -- true
+#eval BoolExpr.eval env (BoolExpr.simplify expr)  -- true
 
 
 end BooleanCaseStudy

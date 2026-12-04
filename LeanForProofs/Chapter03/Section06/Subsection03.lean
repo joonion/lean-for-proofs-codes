@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
@@ -13,8 +13,8 @@ namespace BooleanCaseStudy
 def env : Nat → Bool :=
   fun n => n == 0
 
-#eval env 0
-#eval env 1
+#eval env 0  -- true
+#eval env 1  -- false
 
 
 def BoolExpr.eval (env : Nat → Bool) : BoolExpr → Bool
@@ -26,7 +26,7 @@ def BoolExpr.eval (env : Nat → Bool) : BoolExpr → Bool
   | .disj a b =>
       BoolExpr.eval env a || BoolExpr.eval env b
 
-#eval BoolExpr.eval env expr
+#eval BoolExpr.eval env expr  -- true
 
 
 end BooleanCaseStudy

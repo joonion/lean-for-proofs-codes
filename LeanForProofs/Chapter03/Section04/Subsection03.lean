@@ -1,13 +1,13 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
 
-#check List
-#check List Nat
-#check List Bool
-#check List String
+#check List         -- List.{u} (α : Type u) : Type u
+#check List Nat     -- List Nat : Type
+#check List Bool    -- List Bool : Type
+#check List String  -- List String : Type
 
 
 -- Adapted from Lean 4 v4.36.0, Init/Prelude.lean, with a teaching namespace.
@@ -24,7 +24,7 @@ inductive List (α : Type) where
 end Chapter03PolymorphicTypes
 
 
-#check List.nil (α := Nat)
+#check List.nil (α := Nat)  -- [] : List Nat
 #check List.cons (α := Nat)
 
 
@@ -46,9 +46,9 @@ def pFloat : Point Float :=
 def swapCoords {α : Type} (p : Point α) : Point α :=
   { x := p.y, y := p.x }
 
-#eval swapCoords pNat
-#eval swapCoords pInt
-#eval swapCoords pFloat
+#eval swapCoords pNat    -- { x := 4, y := 3 }
+#eval swapCoords pInt    -- { x := 4, y := -3 }
+#eval swapCoords pFloat  -- { x := 2.500000, y := 1.500000 }
 
 
 inductive BinaryTree (α : Type) where
@@ -67,8 +67,8 @@ def countLeaves {α : Type} : BinaryTree α → Nat
   | .leaf _ => 1
   | .node l r => countLeaves l + countLeaves r
 
-#eval countLeaves numberTree
-#eval countLeaves wordTree
+#eval countLeaves numberTree  -- 2
+#eval countLeaves wordTree    -- 2
 
 
 -- 연습문제 3.4.3 · 이진 트리의 좌우 반전하기

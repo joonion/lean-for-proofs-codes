@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
@@ -45,7 +45,7 @@ theorem insertCost_eq_length_of_all_lt
       exact h z (List.mem_cons_of_mem y hz)
     simp [insertCost, hn, ih ht]
 
-#eval descendingList 5
+#eval descendingList 5  -- [4, 3, 2, 1, 0]
 
 
 theorem insertionSortCost_descending (n : Nat) :

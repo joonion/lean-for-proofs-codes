@@ -1,11 +1,11 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
 
-#check @List.nil
-#check @List.cons
+#check @List.nil   -- @List.nil : {α : Type u_1} → List α
+#check @List.cons  -- {α : Type u_1} → α → List α → List α
 
 
 inductive IndexedList (α : Type u) : Nat → Type u where

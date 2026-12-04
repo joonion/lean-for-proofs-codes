@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
@@ -22,9 +22,9 @@ def listSumCost : List Nat → Nat
   | [] => 0
   | _ :: xs => listSumCost xs + 1
 
-#eval listSumCost []
-#eval listSumCost [3]
-#eval listSumCost [3, 7, 2]
+#eval listSumCost []         -- 0
+#eval listSumCost [3]        -- 1
+#eval listSumCost [3, 7, 2]  -- 3
 
 
 -- 연습문제 9.2.2 · 누산기를 사용하는 리스트 뒤집기의 비용
@@ -50,10 +50,10 @@ def listMaxWithCost : List Nat → Nat × Nat
     let (m, cost) := listMaxWithCost xs
     (if x ≤ m then m else x, cost + 1)
 
-#eval listMaxWithCost []
-#eval listMaxWithCost [3]
-#eval listMaxWithCost [3, 7, 2, 9, 5]
-#eval listMaxWithCost [5, 4, 3, 2, 1]
+#eval listMaxWithCost []               -- (0, 0)
+#eval listMaxWithCost [3]              -- (3, 1)
+#eval listMaxWithCost [3, 7, 2, 9, 5]  -- (9, 5)
+#eval listMaxWithCost [5, 4, 3, 2, 1]  -- (5, 5)
 
 
 -- 연습문제 9.3.1 · 리스트의 합을 구하는 덧셈 횟수 증명하기

@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
@@ -16,8 +16,8 @@ def insertionSortCost : List Nat → Nat
   | x :: xs =>
     insertionSortCost xs + insertCost x (insertionSort xs)
 
-#eval insertionSortCost [1, 2, 3, 4, 5]
-#eval insertionSortCost [5, 4, 3, 2, 1]
+#eval insertionSortCost [1, 2, 3, 4, 5]  -- 4
+#eval insertionSortCost [5, 4, 3, 2, 1]  -- 10
 
 
 def insertWithCost (x : Nat) : List Nat → List Nat × Nat

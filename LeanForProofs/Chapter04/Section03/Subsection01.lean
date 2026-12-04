@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
@@ -12,13 +12,13 @@ def identity (α : Type) (x : α) : α :=
 
 
 #check identity
-#check identity Nat
-#check identity Bool
-#check identity String
+#check identity Nat     -- identity Nat : Nat → Nat
+#check identity Bool    -- identity Bool : Bool → Bool
+#check identity String  -- identity String : String → String
 
-#eval identity Nat 10
-#eval identity Bool true
-#eval identity String "Lean"
+#eval identity Nat 10         -- 10
+#eval identity Bool true      -- true
+#eval identity String "Lean"  -- "Lean"
 
 
 end Chapter04Polymorphism

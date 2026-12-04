@@ -1,5 +1,5 @@
 /-
-Copyright (c) 2026 주니온
+Copyright (c) 2026 Joonion Bae
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
@@ -13,19 +13,19 @@ namespace Chapter04Polymorphism
 def identityImplicit {α : Type} (x : α) : α :=
   x
 
-#eval identityImplicit 10
-#eval identityImplicit true
-#eval identityImplicit "Lean"
+#eval identityImplicit 10      -- 10
+#eval identityImplicit true    -- true
+#eval identityImplicit "Lean"  -- "Lean"
 
 
-#eval @identityImplicit Nat 10
-#eval @identityImplicit Int 10
-#eval identityImplicit (α := Int) 10
+#eval @identityImplicit Nat 10        -- 10
+#eval @identityImplicit Int 10        -- 10
+#eval identityImplicit (α := Int) 10  -- 10
 #check @identityImplicit Int 10
 
 
-#eval identity _ true
-#eval @identityImplicit _ true
+#eval identity _ true           -- true
+#eval @identityImplicit _ true  -- true
 
 
 def emptyList {α : Type} : List α :=
@@ -34,8 +34,8 @@ def emptyList {α : Type} : List α :=
 def nums : List Nat := emptyList
 def flags : List Bool := emptyList
 
-#check nums
-#check flags
+#check nums   -- Chapter04Polymorphism.nums : List Nat
+#check flags  -- Chapter04Polymorphism.flags : List Bool
 
 
 def knownList : List Nat := emptyList
