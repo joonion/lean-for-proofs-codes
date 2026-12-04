@@ -1,6 +1,5 @@
 name = "leanForProofs"
 defaultTargets = ["LeanForProofs", "Appendix"]
-moreServerOptions = { warn.sorry = false }
 
 [[require]]
 name = "mathlib"
