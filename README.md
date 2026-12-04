@@ -18,7 +18,25 @@
 
 ## 전체 빌드
 
-저장소 루트에서 `lake build`를 실행하면 예제, 연습문제 시작 코드, 부록 D 해설을 빌드합니다. 연습문제 시작 코드의 `sorry`는 경고로 표시됩니다.
+복제한 저장소의 루트에서 다음 명령을 실행합니다.
+
+```sh
+lake exe cache get
+lake build
+```
+
+첫 명령은 컴파일된 Mathlib 파일을 내려받습니다. 두 번째 명령은 예제, 연습문제 시작 코드, 부록 D 해설을 빌드합니다. 연습문제 시작 코드의 `sorry`는 경고로 표시됩니다.
+
+## Mathlib와 CSLib 사용하기
+
+Lean, Mathlib, CSLib 버전은 모두 `v4.36.0`입니다. CSLib를 처음 사용할 때는 저장소 루트에서 `lake build Cslib`를 실행합니다. 새 `.lean` 파일에서 두 라이브러리를 함께 사용하려면 파일 맨 위에 다음과 같이 씁니다.
+
+```lean
+module
+
+import Mathlib
+import Cslib
+```
 
 ## 실습 파일 찾기
 

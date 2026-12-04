@@ -1,5 +1,18 @@
-name = "proofExamples"
+name = "leanForProofs"
 defaultTargets = ["LeanForProofs", "Appendix"]
+moreServerOptions = { warn.sorry = false }
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[require]]
+name = "cslib"
+scope = "leanprover"
+git = "https://github.com/leanprover/cslib"
+rev = "v4.36.0"
 
 [[lean_lib]]
 name = "LeanForProofs"
